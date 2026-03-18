@@ -1,0 +1,69 @@
+Brain Tumor Detection System – Project Explanation
+
+This project is an end-to-end Brain Tumor Detection System built using Deep Learning and Flask, designed to classify MRI brain images into four categories: glioma, meningioma, pituitary tumor, and no tumor.
+
+1. Dataset & Preprocessing
+
+I used a labeled brain MRI image dataset with four tumor classes.
+
+Images are resized to 128×128, normalized, and enhanced using data augmentation techniques such as brightness and contrast adjustment.
+
+Labels are encoded into numerical format for model training.
+
+2. Model Architecture
+
+The model is built using Transfer Learning with VGG16.
+
+Pretrained ImageNet weights are used, and most layers are frozen to prevent overfitting.
+
+Custom layers like Flatten, Dense, and Dropout are added for classification.
+
+The model is trained using Adam optimizer and sparse categorical cross-entropy loss.
+
+3. Model Evaluation
+
+Performance is evaluated using:
+
+Classification Report
+
+Confusion Matrix
+
+This helps analyze accuracy, precision, recall, and misclassifications for each tumor class.
+
+4. Model Optimization & Deployment
+
+The trained model is saved and converted into TensorFlow Lite (TFLite) format.
+
+TFLite reduces model size and improves inference speed, making it suitable for deployment.
+
+5. Web Application (Flask Backend)
+
+A Flask-based web application allows users to upload MRI images.
+
+The backend loads the TFLite model, preprocesses the image, and performs prediction.
+
+The system displays:
+
+Tumor type (or No Tumor)
+
+Confidence percentage
+
+Uploaded MRI image
+
+6. Technologies Used
+
+Python, TensorFlow, Keras
+
+VGG16 (Transfer Learning)
+
+Flask for backend
+
+HTML/CSS for frontend
+
+Google Colab for training
+
+TFLite for deployment
+
+7. Use Case
+
+This system can assist doctors or radiologists by providing fast preliminary tumor classification, helping in early diagnosis and decision-making.
